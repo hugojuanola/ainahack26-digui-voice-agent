@@ -1,0 +1,39 @@
+"""The Aina Hack 2026 platform: one OpenAI-compatible API for the organisers' models (docs/aina-api.md).
+
+Credentials are read from the environment (AINA_API_KEY, AINA_CHAT_USER, AINA_CHAT_PASSWORD; see aina.env.example).
+They were issued per team during the hackathon and have expired; none are included in this public copy. Limits: 60 requests per minute and 20 at a time per team.
+
+    from gencat.aina_api import client
+    r = client().chat.completions.create(model="alia-40b", messages=[...])
+
+    uv run python -m gencat.aina_api          # checks the key and lists the models
+"""
+import json
+import os
+import urllib.request
+
+BASE_URL = os.environ.get("AINA_API_BASE", "https://hackathon-api.applied-intelligence.bsc.es/v1")
+API_KEY = os.environ.get("AINA_API_KEY", "")
+
+CHAT_URL = "https://hackathon.applied-intelligence.bsc.es/"
+CHAT_USER = os.environ.get("AINA_CHAT_USER", "")
+CHAT_PASSWORD = os.environ.get("AINA_CHAT_PASSWORD", "")
+
+
+def client(timeout=180, max_retries=3):
+    """An OpenAI SDK client for the platform (needs the `openai` package, which the voz extra brings)."""
+    from openai import OpenAI
+    return OpenAI(base_url=BASE_URL, api_key=API_KEY, timeout=timeout, max_retries=max_retries)
+
+
+def models():
+    """Model ids the key can use, without the SDK."""
+    request = urllib.request.Request(f"{BASE_URL}/models", headers={"Authorization": f"Bearer {API_KEY}"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return sorted(m["id"] for m in json.load(response)["data"])
+
+
+if __name__ == "__main__":
+    print(BASE_URL)
+    for model in models():
+        print(" ", model)
