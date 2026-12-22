@@ -2,7 +2,7 @@
 
 Projecte de l'[Aina Hack 2026](docs/ainahack.md) (Barcelona, 11 i 12 de desembre de 2026).
 
-> **Public copy.** Clean public snapshot (no history) of the team's private repository for Aina Hack 2026. Team: [Nicolas Rosales](https://github.com/nicorosaless), [Alex Latorre](https://github.com/frozono9) and [Hugo Juanola](https://github.com/hugojuanola). The hackathon platform credentials and personal HPC account identifiers have been removed; set them through environment variables (`aina.env.example`).
+> **Public copy.** Clean public snapshot (no history) of the team's private repository for Aina Hack 2026. Team of four; contributors to this repository: [Nicolas Rosales](https://github.com/nicorosaless), [Alex Latorre](https://github.com/frozono9) and [Hugo Juanola](https://github.com/hugojuanola). The hackathon platform credentials and personal HPC account identifiers have been removed; set them through environment variables (`aina.env.example`).
 
 Digui és un agent de veu que atén les trucades del 012. Entén català i castellà, acompanya el ciutadà pas a pas en un tràmit de la Generalitat consultant un MCP de tràmits i, quan no ho pot resoldre, passa la trucada a una persona amb el context ja recollit. El model és **salamandra-7b-fc**, del Projecte Aina, amb un LoRA entrenat per nosaltres.
 
